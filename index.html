@@ -4,81 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b1020">
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0a1a2b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Raumschiff">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
 <title>Raumschiff · Prototyp</title>
 <style>
-  :root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 0px); }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020; color: #fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overscroll-behavior: none; }
-  body { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  #banner { position: fixed; top: 0; left: 0; right: 0; padding: calc(var(--sat) + 4px) 8px 4px; text-align: center; font-size: 12px; letter-spacing: .04em; background: rgba(0,0,0,.55); z-index: 20; pointer-events: none; }
-  #hud { position: fixed; top: calc(var(--sat) + 30px); left: calc(var(--sal) + 10px); max-width: min(360px, 70vw); padding: 8px 12px; background: rgba(10,16,32,.6); border-radius: 12px; font-size: 14px; line-height: 1.35; z-index: 15; }
-  #hud .era { font-weight: 700; font-size: 16px; }
-  #hud .hint { opacity: .85; font-size: 12px; margin-top: 2px; }
-  #hud .unlock { color: #9dffb0; font-weight: 600; margin-top: 2px; }
-  #hud a { color: #ffd98a; font-size: 13px; display: inline-block; padding: 6px 0 2px; touch-action: manipulation; }
-  #bubble { position: fixed; z-index: 14; max-width: 240px; padding: 8px 12px; background: rgba(255,255,255,.95); color: #1a1a2a; border-radius: 12px; font-size: 14px; line-height: 1.3; transform: translate(-50%, -100%); pointer-events: none; display: none; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
-  #joy { position: fixed; left: calc(var(--sal) + 18px); bottom: calc(var(--sab) + 22px); width: 128px; height: 128px; border-radius: 50%; background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.4); touch-action: none; z-index: 16; display: none; }
-  #joy.on { display: block; }
-  #joyKnob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(255,255,255,.55); pointer-events: none; }
-  #orb { position: fixed; right: calc(var(--sar) + 22px); bottom: calc(var(--sab) + 22px); width: 56px; height: 56px; min-width: 44px; min-height: 44px; border-radius: 50%; border: 2px solid rgba(255,255,255,.9); cursor: pointer; z-index: 17; touch-action: manipulation; padding: 0;
-    background: radial-gradient(circle at 35% 30%, #fff 0%, #ffe9a8 35%, #ffb347 100%); box-shadow: 0 0 18px 6px rgba(255,200,100,.55); transition: box-shadow .2s, transform .2s, filter .2s; }
-  #orb:hover { filter: brightness(1.25); box-shadow: 0 0 30px 12px rgba(255,220,140,.85); transform: scale(1.08); }
-  #orb:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-  #talk { position: fixed; right: calc(var(--sar) + 18px); bottom: calc(var(--sab) + 96px); min-height: 44px; min-width: 44px; padding: 8px 16px; border-radius: 22px; border: 2px solid #fff; background: rgba(120,200,255,.85); color: #06202e; font-weight: 700; font-size: 15px; z-index: 17; display: none; touch-action: manipulation; }
-  #talk.on { display: block; }
-  @media (pointer: coarse), (max-width: 700px) {
-    #orb { right: auto; left: 50%; margin-left: -28px; bottom: calc(var(--sab) + 28px); animation: bob 3s ease-in-out infinite; }
-    #orb:hover { transform: none; }
-    #talk { right: calc(var(--sar) + 14px); bottom: calc(var(--sab) + 40px); }
+  :root {
+    --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 0px);
+    --gold: #f1d98a; --gold2: #c8962f; --gold3: #7a5a1c; --navy: #0a1a2b; --teal: #0f3a47; --ink: #eaf3f5;
+    --serif: Georgia, "Times New Roman", Times, serif;
+    --bevel: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+    --bevel-in: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+    --goldgrad: linear-gradient(135deg, #fff1b8 0%, #d9a93c 28%, #8a6620 52%, #e8c765 78%, #fff1b8 100%);
   }
-  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-  #ship { position: fixed; inset: 0; z-index: 30; display: none; background: radial-gradient(ellipse at 50% 20%, #1c2a5a 0%, #070a18 80%); overflow-y: auto; touch-action: pan-y; padding: calc(var(--sat) + 36px) 16px calc(var(--sab) + 24px); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; background: #140d45; }
+  body { margin: 0; position: fixed; inset: 0; overflow: hidden; background: #140d45; color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overscroll-behavior: none; touch-action: none;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* Bild-Vignette: weiche dunkle Ränder, warmes Licht am Horizont */
+  #vig { position: fixed; inset: 0; pointer-events: none; z-index: 5; background: radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 55%, rgba(8,6,30,.55) 100%); }
+
+  /* Fantasy-Panel: dunkles Navy/Türkis, dünner Goldrand, abgeschrägte Ecken (nur CSS) */
+  .panel { position: relative; background: var(--goldgrad); clip-path: var(--bevel); padding: 1.5px; }
+  .panel::before { content: ""; position: absolute; inset: 1.5px; clip-path: var(--bevel-in); background: linear-gradient(160deg, #123a4a 0%, #0b2233 45%, #0a1626 100%); z-index: -1; }
+
+  #banner { position: fixed; top: 0; left: 0; right: 0; padding: calc(var(--sat) + 3px) 8px 4px; text-align: center; font: 11px/1.2 var(--serif); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); background: linear-gradient(rgba(6,12,24,.85), rgba(6,12,24,.55)); border-bottom: 1px solid rgba(241,217,138,.55); z-index: 20; pointer-events: none; }
+  #hud { position: fixed; top: calc(var(--sat) + 30px); left: calc(var(--sal) + 10px); max-width: min(340px, 62vw); padding: 9px 16px 8px; z-index: 15; font-size: 13px; line-height: 1.35; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
+  #hud .era { font: 700 16px/1.2 var(--serif); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); text-shadow: 0 1px 0 #000, 0 0 10px rgba(241,217,138,.35); }
+  #hud .row { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
+  #pips { display: inline-flex; gap: 4px; }
+  #pips i { width: 11px; height: 11px; transform: rotate(45deg); border: 1.5px solid var(--gold2); background: rgba(0,0,0,.45); display: block; }
+  #pips i.on { background: radial-gradient(circle, #fff 0%, #7ff5e6 55%, #19b8a6 100%); box-shadow: 0 0 8px 2px rgba(127,245,230,.8); border-color: #e8fff9; }
+  #hud .hint { color: #b9d2d8; font-size: 12px; margin-top: 3px; }
+  #hud .unlock { color: #8dffb4; font-weight: 600; margin-top: 3px; text-shadow: 0 0 8px rgba(125,255,154,.6); }
+  #hud a { color: var(--gold); font: 600 12px var(--serif); letter-spacing: .06em; display: inline-block; padding: 7px 0 2px; touch-action: manipulation; }
+  #bubble { position: fixed; z-index: 14; max-width: 250px; padding: 9px 14px; color: #f2f7f8; font-size: 14px; line-height: 1.3; transform: translate(-50%, -100%); pointer-events: none; display: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,.5)); }
+
+  /* Steuerung: Joystick links, runde Aktionsknöpfe rechts */
+  #joy { position: fixed; left: calc(var(--sal) + 20px); bottom: calc(var(--sab) + 26px); width: 148px; height: 148px; border-radius: 50%; touch-action: none; z-index: 16; display: none;
+    border: 4px solid transparent; background: radial-gradient(circle, rgba(18,58,74,.78) 0%, rgba(8,20,34,.82) 100%) padding-box, var(--goldgrad) border-box; box-shadow: 0 0 0 2px rgba(0,0,0,.35), 0 6px 18px rgba(0,0,0,.5), inset 0 0 22px rgba(0,0,0,.6); }
+  #joy::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; border: 1px dashed rgba(241,217,138,.45); }
+  #joy::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background:
+    linear-gradient(var(--gold), var(--gold)) 50% 6px / 2px 10px no-repeat, linear-gradient(var(--gold), var(--gold)) 50% calc(100% - 6px) / 2px 10px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 6px 50% / 10px 2px no-repeat, linear-gradient(var(--gold), var(--gold)) calc(100% - 6px) 50% / 10px 2px no-repeat; opacity: .7; }
+  #joy.on { display: block; }
+  #joyKnob { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; z-index: 2; pointer-events: none;
+    background: radial-gradient(circle at 35% 30%, #fff6cf 0%, #e6bd55 40%, #9a6f1e 100%); border: 2px solid #5a3f10; box-shadow: 0 3px 8px rgba(0,0,0,.6), 0 0 14px rgba(241,217,138,.35); }
+  .abtn { position: fixed; border-radius: 50%; cursor: pointer; touch-action: manipulation; padding: 0; color: var(--gold); font-family: var(--serif); display: flex; align-items: center; justify-content: center; flex-direction: column;
+    border: 3px solid transparent; background: radial-gradient(circle at 50% 35%, #1b5266 0%, #0b2233 70%) padding-box, var(--goldgrad) border-box; box-shadow: 0 0 0 2px rgba(0,0,0,.4), 0 5px 14px rgba(0,0,0,.55), inset 0 0 14px rgba(0,0,0,.55); transition: transform .12s, filter .15s; }
+  .abtn:active { transform: scale(.93); filter: brightness(1.3); }
+  .abtn .key { font-weight: 700; font-size: 26px; line-height: 1; text-shadow: 0 0 10px rgba(241,217,138,.6), 0 1px 0 #000; }
+  .abtn .cap { font: 700 8px/1 var(--serif); letter-spacing: .05em; text-transform: uppercase; margin-top: 3px; opacity: .85; }
+  #orb { right: calc(var(--sar) + 24px); bottom: calc(var(--sab) + 30px); width: 68px; height: 68px; min-width: 44px; min-height: 44px; z-index: 17; animation: bob 3s ease-in-out infinite; overflow: visible; }
+  #orb::before { content: ""; width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0%, #ffe9a8 35%, #ffb347 100%); box-shadow: 0 0 14px 5px rgba(255,200,100,.7), 0 0 34px 12px rgba(255,160,70,.35); }
+  #orb:hover { filter: brightness(1.2); }
+  #orb .kb { position: absolute; right: -2px; top: -2px; font: 700 10px/1 var(--serif); color: #1a1000; background: var(--gold); border-radius: 6px; padding: 2px 4px; }
+  #talk { right: calc(var(--sar) + 104px); bottom: calc(var(--sab) + 62px); width: 80px; height: 80px; min-width: 44px; min-height: 44px; z-index: 17; display: none; }
+  #talk.on { display: flex; }
+  #fs { position: fixed; top: calc(var(--sat) + 32px); right: calc(var(--sar) + 10px); width: 46px; height: 46px; z-index: 18; }
+  #fs[hidden] { display: none; }
+  #fs svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @media (max-height: 520px) {
+    #joy { width: 124px; height: 124px; bottom: calc(var(--sab) + 14px); } #joyKnob { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+    #orb { bottom: calc(var(--sab) + 16px); width: 62px; height: 62px; } #talk { bottom: calc(var(--sab) + 40px); width: 68px; height: 68px; right: calc(var(--sar) + 98px); }
+    #hud { max-width: min(300px, 46vw); padding: 6px 12px; font-size: 12px; } #hud .era { font-size: 14px; } #hud .hint { display: none; }
+  }
+
+  /* Schiff-Overlay */
+  #ship { position: fixed; inset: 0; z-index: 30; display: none; background: radial-gradient(ellipse at 50% 15%, #3c2a8c 0%, #0e0a32 55%, #070618 100%); overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; padding: calc(var(--sat) + 36px) 16px calc(var(--sab) + 24px); -webkit-user-select: none; user-select: none; }
   #ship.open { display: block; }
-  #ship h2 { margin: 0 0 4px; text-align: center; }
-  #ship p.sub { text-align: center; opacity: .75; margin: 0 0 16px; font-size: 14px; }
-  #eras { list-style: none; margin: 0 auto; padding: 0; max-width: 460px; display: grid; gap: 8px; }
-  #eras button { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; font-size: 16px; display: flex; justify-content: space-between; align-items: center; text-align: left; touch-action: manipulation; cursor: pointer; }
-  #eras button .st { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: rgba(255,255,255,.15); }
-  #eras button.play { border-color: #9dffb0; background: rgba(157,255,176,.14); }
-  #eras button.play .st { background: #9dffb0; color: #06301a; }
-  #eras button:disabled { opacity: .5; cursor: not-allowed; }
-  #eras button.current { box-shadow: 0 0 0 2px #ffd98a inset; }
-  #spiritPrev { max-width: 460px; margin: 22px auto 10px; text-align: center; }
-  #spiritOrb { width: 72px; height: 72px; margin: 0 auto 8px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, #fff 40%, rgba(255,255,255,.2) 100%); animation: pulse 2s ease-in-out infinite; }
-  @keyframes pulse { 0%,100% { box-shadow: 0 0 20px 8px rgba(255,255,255,.55); transform: scale(1); } 50% { box-shadow: 0 0 44px 20px rgba(255,255,255,.9); transform: scale(1.1); } }
-  #closeShip { display: block; margin: 18px auto 0; min-height: 48px; padding: 10px 24px; border-radius: 24px; border: 2px solid #fff; background: transparent; color: #fff; font-size: 16px; touch-action: manipulation; cursor: pointer; }
-  #nogl { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 24px; text-align: center; background: #0b1020; font-size: 18px; }
-  button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  #ship h2 { margin: 0 0 4px; text-align: center; font: 700 28px var(--serif); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); text-shadow: 0 2px 0 #000, 0 0 18px rgba(241,217,138,.45); }
+  #ship h2::after { content: ""; display: block; width: 180px; height: 2px; margin: 8px auto 0; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  #ship p.sub { text-align: center; color: #b9d2d8; margin: 10px 0 18px; font-size: 14px; }
+  #eras { list-style: none; margin: 0 auto; padding: 0; max-width: 480px; display: grid; gap: 9px; }
+  #eras li.cur { filter: drop-shadow(0 0 9px rgba(255,210,100,.75)); }
+  #eras button { position: relative; width: 100%; min-height: 50px; padding: 12px 18px; border: 0; clip-path: var(--bevel); background: var(--goldgrad); color: var(--ink); font: 600 16px var(--serif); letter-spacing: .04em; display: flex; justify-content: space-between; align-items: center; text-align: left; touch-action: manipulation; cursor: pointer; }
+  #eras button::before { content: ""; position: absolute; inset: 1.5px; clip-path: var(--bevel-in); background: linear-gradient(160deg, #123a4a, #0a1626); z-index: 0; }
+  #eras button > * { position: relative; z-index: 1; }
+  #eras button .st { font: 700 11px var(--serif); letter-spacing: .1em; text-transform: uppercase; padding: 3px 9px; border-radius: 10px; background: rgba(241,217,138,.14); color: var(--gold); border: 1px solid rgba(241,217,138,.35); }
+  #eras button.play::before { background: linear-gradient(160deg, #17697a, #0d3040); }
+  #eras button.play .st { background: linear-gradient(#fff1b8, #d9a93c); color: #3a2800; border-color: #7a5a1c; }
+  #eras button:disabled { filter: saturate(.25) brightness(.75); cursor: not-allowed; }
+  #spiritPrev { max-width: 480px; margin: 24px auto 10px; text-align: center; color: var(--ink); }
+  #spiritPrev strong { font: 700 15px var(--serif); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  #spiritOrb { width: 72px; height: 72px; margin: 0 auto 10px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, #dff8ff 40%, rgba(159,232,255,.3) 100%); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 20px 8px rgba(159,232,255,.55), 0 0 50px 16px rgba(255,154,230,.25); transform: scale(1); } 50% { box-shadow: 0 0 44px 20px rgba(159,232,255,.9), 0 0 80px 30px rgba(255,154,230,.35); transform: scale(1.1); } }
+  #closeShip { display: block; margin: 20px auto 0; min-height: 50px; padding: 10px 28px; border: 0; clip-path: var(--bevel); position: relative; background: var(--goldgrad); color: var(--gold); font: 700 15px var(--serif); letter-spacing: .14em; text-transform: uppercase; touch-action: manipulation; cursor: pointer; }
+  #closeShip::before { content: ""; position: absolute; inset: 1.5px; clip-path: var(--bevel-in); background: linear-gradient(160deg, #123a4a, #0a1626); }
+  #closeShip span { position: relative; }
+  #nogl { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 24px; text-align: center; background: #0a1a2b; font-size: 18px; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { #orb, #spiritOrb { animation: none; } }
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
 <body>
 <canvas id="game"></canvas>
+<div id="vig"></div>
 <div id="banner">Prototyp · interner Test</div>
-<div id="hud" aria-live="polite">
+<div id="hud" class="panel" aria-live="polite">
   <div class="era" id="hudEra"></div>
-  <div id="hudStations">Stationen 0/3</div>
+  <div class="row"><span id="hudStations">Stationen 0/3</span><span id="pips" aria-hidden="true"><i></i><i></i><i></i></span></div>
   <div class="unlock" id="hudUnlock" hidden>Nächstes Zeitalter freigeschaltet</div>
   <div class="hint" id="hudHint"></div>
   <a href="./feedback.html" target="_blank" rel="noopener">Feedback</a>
 </div>
-<div id="bubble" role="status"></div>
+<div id="bubble" class="panel" role="status"></div>
 <div id="joy" aria-hidden="true"><div id="joyKnob"></div></div>
-<button id="talk" type="button">Ansprechen (E)</button>
-<button id="orb" type="button" aria-label="Zurück zum Schiff" title="Zurück zum Schiff (B)"></button>
+<button id="talk" class="abtn" type="button" aria-label="Ansprechen (E)"><span class="key">E</span><span class="cap">Ansprechen</span></button>
+<button id="orb" class="abtn" type="button" aria-label="Zurück zum Schiff" title="Zurück zum Schiff (B)"><span class="kb" aria-hidden="true">B</span></button>
+<button id="fs" class="abtn" type="button" aria-label="Vollbild" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <div id="ship" role="dialog" aria-modal="true" aria-labelledby="shipTitle">
   <h2 id="shipTitle">Schiff</h2>
   <p class="sub">Wähle ein spielbares Zeitalter.</p>
   <ul id="eras"></ul>
   <div id="spiritPrev"><div id="spiritOrb" aria-hidden="true"></div><div><strong>Spirit-Planet</strong><br>Vorschau – bald betretbar</div></div>
-  <button id="closeShip" type="button">Zurück zur Welt</button>
+  <button id="closeShip" type="button"><span>Zurück zur Welt</span></button>
 </div>
 <div id="nogl" role="alert">Dein Gerät oder Browser unterstützt kein WebGL. Bitte öffne die Seite in einem aktuellen Browser (z. B. Safari, Chrome oder Firefox).</div>
-<noscript><div style="position:fixed;inset:0;z-index:60;background:#0b1020;padding:40px;text-align:center">Bitte aktiviere JavaScript.</div></noscript>
+<noscript><div style="position:fixed;inset:0;z-index:60;background:#0a1a2b;padding:40px;text-align:center">Bitte aktiviere JavaScript.</div></noscript>
 <script type="module" src="./main.js"></script>
 </body>
 </html>

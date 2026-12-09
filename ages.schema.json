@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ages.schema.json",
+  "title": "ages.json – Raumschiff-Prototyp (Shivas Format + optionale Zusatzfelder)",
+  "description": "Grundlage ist Shivas ages.json aus /workspace/raumschiff-prototyp. Pflicht sind nur seine Felder; alle Zusatzfelder sind optional. Sein Loader ignoriert unbekannte Felder. Semantische Regeln (eindeutige ids, Reihenfolge, firstTestScope, Lizenzen, Meeting-Link) prüft tools/validate-config.js.",
+  "type": "object",
+  "required": ["version", "eras"],
+  "properties": {
+    "version": { "type": ["integer", "string"] },
+    "eras": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/era" } },
+    "specialPlanets": { "type": "array", "items": { "$ref": "#/$defs/specialPlanet" } },
+    "erster_test": { "type": "string", "description": "id des Zeitalters für den ersten Test" },
+    "firstTestScope": { "type": "array", "items": { "type": "string" }, "description": "Was im ersten Test spielbar sein darf: Zeitalter-id, Fortbewegung, 'returnLight', 'encounter:<figur>', 'spirit:<n>'" },
+    "returnLight": { "$ref": "#/$defs/returnLight" },
+    "mounts": { "type": "object", "additionalProperties": { "$ref": "#/$defs/modelInfo" } },
+    "lightBeam": {
+      "type": "object",
+      "description": "Goldener Lichtstrahl: reist frei durch die Zeitalter, stärkt Figuren im Umkreis",
+      "properties": {
+        "playable": { "type": "boolean" },
+        "color": { "$ref": "#/$defs/color" },
+        "radius_staerkung": { "type": "number", "minimum": 0 },
+        "status": { "$ref": "#/$defs/status" }
+      }
+    },
+    "gameModes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "enum": ["storyline", "lichtstrahl", "freies_erkunden"] },
+          "status": { "$ref": "#/$defs/status" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "status": {
+      "description": "Shiva schreibt 'im Ausbau' und 'später' (mit Leerzeichen/Umlaut). Die Schreibweisen mit Unterstrich sind als Alternative erlaubt.",
+      "enum": ["spielbar", "im Ausbau", "später", "im_ausbau", "spaeter"]
+    },
+    "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "latlon": {
+      "type": "object",
+      "required": ["lat", "lon"],
+      "properties": { "lat": { "type": "number" }, "lon": { "type": "number" } }
+    },
+    "era": {
+      "type": "object",
+      "required": ["id", "name", "order", "status", "planetRadius", "spawn", "colors", "decor", "heroColors", "stations", "unlockRule"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "order": { "type": "integer", "minimum": 1 },
+        "status": { "$ref": "#/$defs/status" },
+        "planetRadius": { "type": "number", "exclusiveMinimum": 0 },
+        "spawn": { "$ref": "#/$defs/latlon" },
+        "colors": {
+          "type": "object",
+          "required": ["ground", "sky", "accent"],
+          "properties": { "ground": { "$ref": "#/$defs/color" }, "sky": { "$ref": "#/$defs/color" }, "accent": { "$ref": "#/$defs/color" } }
+        },
+        "decor": {
+          "type": "object",
+          "properties": {
+            "style": { "type": "string" },
+            "trees": { "type": "integer", "minimum": 0 },
+            "rocks": { "type": "integer", "minimum": 0 },
+            "huts": { "type": "integer", "minimum": 0 },
+            "campfire": { "anyOf": [{ "$ref": "#/$defs/latlon" }, { "type": "null" }] }
+          }
+        },
+        "heroColors": {
+          "type": "object",
+          "properties": { "skin": { "$ref": "#/$defs/color" }, "cloth": { "$ref": "#/$defs/color" }, "accent": { "$ref": "#/$defs/color" } }
+        },
+        "stations": { "type": "array", "maxItems": 3, "items": { "$ref": "#/$defs/station" } },
+        "unlockRule": { "$ref": "#/$defs/unlockRule" },
+        "encounters": { "type": "array", "items": { "$ref": "#/$defs/encounter" } },
+        "spirits": { "type": "array", "items": { "$ref": "#/$defs/spirit" } },
+
+        "type": { "enum": ["laufen", "flug"], "description": "Zusatz: Bewegungsart des Planeten" },
+        "labelOpen": { "type": "boolean" },
+        "labelNote": { "type": "string" },
+        "heroes": { "type": "array", "maxItems": 7, "items": { "$ref": "#/$defs/hero" } },
+        "crowd": { "$ref": "#/$defs/crowd" },
+        "movement": { "type": "array", "items": { "$ref": "#/$defs/movement" } },
+        "defaultMovement": { "$ref": "#/$defs/movementMode" },
+        "wanderingSpirits": { "type": "array", "items": { "$ref": "#/$defs/spirit" } },
+        "planetEncounters": { "type": "array", "items": { "$ref": "#/$defs/stationEncounter" } },
+        "scene": { "type": "string", "description": "Pfad zu einer Szenendatei (lazy geladen)" },
+        "paidStoryline": { "$ref": "#/$defs/paidStoryline" }
+      }
+    },
+    "station": {
+      "type": "object",
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": { "type": "number" },
+        "lon": { "type": "number" },
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "encounters": { "type": "array", "items": { "$ref": "#/$defs/stationEncounter" } },
+        "spirits": { "type": "array", "items": { "$ref": "#/$defs/spirit" } }
+      }
+    },
+    "unlockRule": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "count"],
+          "properties": { "type": { "type": "string" }, "count": { "type": "integer", "minimum": 0 }, "next": { "type": "string" } }
+        },
+        { "enum": ["immer"] }
+      ]
+    },
+    "encounter": {
+      "description": "Shivas Format auf Zeitalter-Ebene: type 'mammoth', nearStation = Index der Station.",
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string" },
+        "nearStation": { "type": "integer", "minimum": 0 },
+        "radius": { "type": "number", "minimum": 0 },
+        "text": { "type": "string" },
+        "status": { "$ref": "#/$defs/status" },
+        "source": { "type": "string" },
+        "license": { "type": "string" }
+      }
+    },
+    "stationEncounter": {
+      "description": "Zusatz: Begegnung an einer Station oder frei auf dem Planeten.",
+      "type": "object",
+      "required": ["id", "kind", "figure"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["npc"] },
+        "figure": { "enum": ["magier", "merlin", "baer", "mammut"] },
+        "style": { "type": "string" },
+        "status": { "$ref": "#/$defs/status" },
+        "license": { "type": "string" }
+      }
+    },
+    "spirit": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "lat": { "type": "number" },
+        "lon": { "type": "number" },
+        "name": { "type": "string" },
+        "text": { "type": "string" },
+        "trigger": { "enum": ["tap", "naehe"] },
+        "status": { "$ref": "#/$defs/status" }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^held_[1-7]$" },
+        "style": { "const": "stilisiert" },
+        "clothing": { "type": "string" },
+        "colors": { "type": "object" }
+      }
+    },
+    "crowd": {
+      "description": "Freies Erkunden zwischen einer Menschenmenge ('Kunden', Bedeutung offen).",
+      "type": "object",
+      "properties": {
+        "aktiv": { "type": "boolean" },
+        "anzahl": { "type": "integer", "minimum": 0 },
+        "verhalten": { "enum": ["umherlaufen"] },
+        "label_offen": { "type": "boolean" }
+      }
+    },
+    "movementMode": { "enum": ["laufen", "pferd", "adler"] },
+    "movement": {
+      "type": "object",
+      "required": ["mode", "status"],
+      "properties": { "mode": { "$ref": "#/$defs/movementMode" }, "status": { "$ref": "#/$defs/status" } }
+    },
+    "modelInfo": {
+      "type": "object",
+      "properties": {
+        "model": { "type": "string" },
+        "source": { "type": "string" },
+        "license": { "type": "string" }
+      }
+    },
+    "returnLight": {
+      "type": "object",
+      "properties": {
+        "visible": { "type": "string" },
+        "desktop": { "type": "string" },
+        "mobile": { "type": "string" },
+        "label": { "type": "string" },
+        "target": { "type": "string" }
+      }
+    },
+    "paidStoryline": {
+      "description": "Nur Anzeige 'bald verfügbar'. Kein Preis, kein Link, kein Button.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["anzeige"],
+      "properties": { "anzeige": { "const": "bald verfügbar" } }
+    },
+    "visual": {
+      "type": "object",
+      "properties": {
+        "color": { "$ref": "#/$defs/color" },
+        "glow": { "type": "boolean" },
+        "pulse": { "type": "boolean" },
+        "visibleFromShip": { "type": "boolean" }
+      }
+    },
+    "character": {
+      "type": "object",
+      "required": ["id", "role", "displayName", "realPersonConsent", "style"],
+      "properties": {
+        "id": { "enum": ["figur_1", "figur_2", "figur_3"] },
+        "role": { "enum": ["heiler", "reisefeld", "forschung"] },
+        "roleOpen": { "type": "boolean" },
+        "displayName": { "type": "string" },
+        "realPersonConsent": { "type": "boolean" },
+        "style": { "const": "stilisiert" }
+      }
+    },
+    "specialPlanet": {
+      "type": "object",
+      "required": ["id", "type", "status"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "type": { "enum": ["flug", "figuren", "spirit", "tools", "coaching"] },
+        "status": { "$ref": "#/$defs/status" },
+        "landable": { "type": "boolean" },
+        "preview": { "type": ["boolean", "string"] },
+        "planetRadius": { "type": "number", "exclusiveMinimum": 0 },
+        "spawn": { "$ref": "#/$defs/latlon" },
+        "stations": { "type": "array", "items": { "$ref": "#/$defs/station" } },
+        "unlockRule": { "$ref": "#/$defs/unlockRule" },
+        "visual": { "$ref": "#/$defs/visual" },
+        "flyer": { "$ref": "#/$defs/modelInfo" },
+        "movement": { "type": "array", "items": { "$ref": "#/$defs/movement" } },
+        "defaultMovement": { "$ref": "#/$defs/movementMode" },
+        "characters": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "#/$defs/character" } },
+        "spirits": { "type": "array", "items": { "$ref": "#/$defs/spirit" } },
+        "spiritsElsewhereOpen": { "type": "boolean" },
+        "toolSlots": { "type": "array" },
+        "conceptOwner": { "type": "string" },
+        "meetingLink": { "type": "string" },
+        "meetingLinkApproved": { "type": "boolean" },
+        "sessionTimes": { "type": "array" }
+      }
+    }
+  }
+}

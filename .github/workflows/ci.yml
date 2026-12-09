@@ -22,9 +22,13 @@ jobs:
       - name: Statische Seite nach _site kopieren
         run: |
           mkdir -p _site
-          for f in index.html feedback.html main.js robots.txt ages.json .nojekyll; do [ -e "$f" ] && cp "$f" _site/; done
-          for d in vendor assets js css; do [ -d "$d" ] && cp -r "$d" _site/; done
+          for f in index.html feedback.html main.js robots.txt ages.json .nojekyll manifest.webmanifest sw.js; do [ -e "$f" ] && cp "$f" _site/; done
+          for d in vendor icons assets js css; do [ -d "$d" ] && cp -r "$d" _site/; done
           test -f _site/index.html
+      # Toolbot-Prüfpaket: Config-Validator für ages.json, Site-Checks (nur das öffentliche Paket _site), Negativtests.
+      # vendor/ ist nur vom Linkcheck ausgenommen (Literaturlink im Three.js-Kopf); das Wort für den leuchtenden Streifen in main.js ist nur eine Warnung.
+      - name: Toolbot-Prüfungen (run-tests.sh)
+        run: ./run-tests.sh _site --skip-links vendor
       - uses: actions/upload-artifact@v4
         with:
           name: site

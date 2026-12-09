@@ -32,7 +32,18 @@ Nur der kostenlose, schlanke Weg, keine bezahlte Infrastruktur.
 | `robots.txt` | `Disallow: /` (Suchmaschinen ausgesperrt) |
 | `.nojekyll` | GitHub Pages soll die Dateien unverändert ausliefern |
 | `.github/workflows/ci.yml` | Job `checks` (ruft `scripts/check.sh`), Job `deploy` auf GitHub Pages (bei Push auf `main`) |
+| `manifest.webmanifest` | App-Manifest für die installierbare Web-App (`start_url` und `scope` = `./`, funktioniert im Unterordner) |
+| `sw.js` | Service Worker, Cache `raumschiff-v2`; löscht alte Caches beim Aktivieren |
+| `icons/` | App-Icons (selbst erzeugt) |
 | `scripts/check.sh` | Lokale Prüfungen, identisch mit dem CI-Job `checks` |
+| `ages.schema.json`, `tools/`, `tests/`, `run-tests.sh` | Prüfpaket: Config-Validator und Site-Checks. Nicht Teil des öffentlichen Pakets `_site`. |
+
+## App-Steuerung / Web-App
+
+- Bei Dateiänderungen die Versionsnummer in `sw.js` (`CACHE`) erhöhen.
+- Rechte Bildschirmhälfte ziehen = Kamera drehen (Maus: überall ziehen). Vollbild-Knopf oben rechts, wo der Browser es erlaubt (iPhone-Safari: „Zum Home-Bildschirm“ nutzen).
+- `?lite=1` – leichter Modus (Pixelratio 1, weniger Dekor, keine Schatten). Greift automatisch bei höchstens 2 CPU-Kernen.
+- `?joy=1` – Joystick auch am Desktop zeigen.
 
 ## Prüfungen lokal ausführen
 
