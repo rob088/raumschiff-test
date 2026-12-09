@@ -1,0 +1,57 @@
+# CI für den Raumschiff-Prototyp (statische Seite, GitHub Pages).
+name: CI · rob088/raumschiff-test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Prüft: index.html vorhanden, noindex auf jeder .html, robots.txt sperrt alles,
+      # ages.json gültiges JSON (falls vorhanden), Preis-/Zahlungs-Sperre (€-Beträge, Währungskürzel, Zahlungsanbieter, Bezahlvorgang).
+      - name: Prüfungen (scripts/check.sh)
+        run: ./scripts/check.sh
+      - name: Statische Seite nach _site kopieren
+        run: |
+          mkdir -p _site
+          for f in index.html feedback.html main.js robots.txt ages.json .nojekyll; do [ -e "$f" ] && cp "$f" _site/; done
+          for d in vendor assets js css; do [ -d "$d" ] && cp -r "$d" _site/; done
+          test -f _site/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+
+  # DEPLOY: von Robin freigegeben (09.12.2026, "Finish", "Sende Link"). Läuft bei Push auf main. Keine Secrets nötig.
+  deploy:
+    needs: checks
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

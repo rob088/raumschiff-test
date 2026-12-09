@@ -1,0 +1,454 @@
+{
+  "version": 1,
+  "eras": [
+    {
+      "id": "steinzeit",
+      "name": "Steinzeit",
+      "order": 1,
+      "status": "spielbar",
+      "planetRadius": 28,
+      "spawn": {
+        "lat": 0.0,
+        "lon": 0.0
+      },
+      "colors": {
+        "ground": "#6f9a4a",
+        "sky": "#8fc5e8",
+        "accent": "#ffb347"
+      },
+      "decor": {
+        "style": "steinzeit",
+        "trees": 46,
+        "rocks": 26,
+        "huts": 5,
+        "campfire": {
+          "lat": 0.06,
+          "lon": 0.18
+        }
+      },
+      "heroColors": {
+        "skin": "#e0b48a",
+        "cloth": "#8a5a34",
+        "accent": "#d9a441"
+      },
+      "stations": [
+        {
+          "lat": 0.35,
+          "lon": 0.5
+        },
+        {
+          "lat": -0.3,
+          "lon": 1.3
+        },
+        {
+          "lat": 0.1,
+          "lon": -1.1
+        }
+      ],
+      "unlockRule": {
+        "type": "stations",
+        "count": 3
+      },
+      "encounters": [
+        {
+          "type": "mammoth",
+          "nearStation": 0,
+          "radius": 0.3,
+          "text": "Das Mammut schnaubt freundlich und schaut dich ruhig an."
+        }
+      ],
+      "spirits": [
+        {
+          "id": "wisp1",
+          "lat": -0.12,
+          "lon": 0.8,
+          "text": "Ich bin ein Geist dieser Zeit. Besuche die drei leuchtenden Stationen, dann öffnet sich der Weg weiter."
+        }
+      ]
+    },
+    {
+      "id": "indigene",
+      "name": "Indigene Kulturen",
+      "order": 2,
+      "status": "im Ausbau",
+      "planetRadius": 30,
+      "spawn": {
+        "lat": 0.0,
+        "lon": 0.0
+      },
+      "colors": {
+        "ground": "#a8793f",
+        "sky": "#e8b98a",
+        "accent": "#c0392b"
+      },
+      "decor": {
+        "style": "indigene",
+        "trees": 0,
+        "rocks": 0,
+        "huts": 0,
+        "campfire": null
+      },
+      "heroColors": {
+        "skin": "#b57a54",
+        "cloth": "#2f7d6b",
+        "accent": "#e0a030"
+      },
+      "stations": [
+        {
+          "lat": 0.35,
+          "lon": 0.5
+        },
+        {
+          "lat": -0.3,
+          "lon": 1.3
+        },
+        {
+          "lat": 0.1,
+          "lon": -1.1
+        }
+      ],
+      "unlockRule": {
+        "type": "stations",
+        "count": 3
+      },
+      "encounters": [],
+      "spirits": []
+    },
+    {
+      "id": "roemer",
+      "name": "Römer",
+      "order": 3,
+      "status": "im Ausbau",
+      "planetRadius": 32,
+      "spawn": {
+        "lat": 0.0,
+        "lon": 0.0
+      },
+      "colors": {
+        "ground": "#b9a36a",
+        "sky": "#9cc9e8",
+        "accent": "#b3262e"
+      },
+      "decor": {
+        "style": "roemer",
+        "trees": 0,
+        "rocks": 0,
+        "huts": 0,
+        "campfire": null
+      },
+      "heroColors": {
+        "skin": "#e0b48a",
+        "cloth": "#b3262e",
+        "accent": "#e8d28a"
+      },
+      "stations": [
+        {
+          "lat": 0.35,
+          "lon": 0.5
+        },
+        {
+          "lat": -0.3,
+          "lon": 1.3
+        },
+        {
+          "lat": 0.1,
+          "lon": -1.1
+        }
+      ],
+      "unlockRule": {
+        "type": "stations",
+        "count": 3
+      },
+      "encounters": [],
+      "spirits": []
+    },
+    {
+      "id": "mittelalter",
+      "name": "Mittelalter",
+      "order": 4,
+      "status": "im Ausbau",
+      "planetRadius": 32,
+      "spawn": {
+        "lat": 0.0,
+        "lon": 0.0
+      },
+      "colors": {
+        "ground": "#5f8a4a",
+        "sky": "#a9bccf",
+        "accent": "#6a4bb0"
+      },
+      "decor": {
+        "style": "mittelalter",
+        "trees": 0,
+        "rocks": 0,
+        "huts": 0,
+        "campfire": null
+      },
+      "heroColors": {
+        "skin": "#e0b48a",
+        "cloth": "#3b5ca8",
+        "accent": "#c9c9d0"
+      },
+      "stations": [
+        {
+          "lat": 0.35,
+          "lon": 0.5
+        },
+        {
+          "lat": -0.3,
+          "lon": 1.3
+        },
+        {
+          "lat": 0.1,
+          "lon": -1.1
+        }
+      ],
+      "unlockRule": {
+        "type": "stations",
+        "count": 3
+      },
+      "encounters": [],
+      "spirits": []
+    },
+    {
+      "id": "spaetmittelalter",
+      "name": "Spätmittelalter",
+      "order": 5,
+      "status": "im Ausbau",
+      "planetRadius": 32,
+      "spawn": {
+        "lat": 0.0,
+        "lon": 0.0
+      },
+      "colors": {
+        "ground": "#6f7f55",
+        "sky": "#b9b4c8",
+        "accent": "#8a6a2f"
+      },
+      "decor": {
+        "style": "spaetmittelalter",
+        "trees": 0,
+        "rocks": 0,
+        "huts": 0,
+        "campfire": null
+      },
+      "heroColors": {
+        "skin": "#e0b48a",
+        "cloth": "#6a2f3b",
+        "accent": "#c9a24a"
+      },
+      "stations": [
+        {
+          "lat": 0.35,
+          "lon": 0.5
+        },
+        {
+          "lat": -0.3,
+          "lon": 1.3
+        },
+        {
+          "lat": 0.1,
+          "lon": -1.1
+        }
+      ],
+      "unlockRule": {
+        "type": "stations",
+        "count": 3
+      },
+      "encounters": [],
+      "spirits": []
+    },
+    {
+      "id": "renaissance",
+      "name": "Renaissance",
+      "order": 6,
+      "status": "im Ausbau",
+      "planetRadius": 34,
+      "spawn": {
+        "lat": 0.0,
+        "lon": 0.0
+      },
+      "colors": {
+        "ground": "#8aa05a",
+        "sky": "#f0c9a0",
+        "accent": "#c9a24a"
+      },
+      "decor": {
+        "style": "renaissance",
+        "trees": 0,
+        "rocks": 0,
+        "huts": 0,
+        "campfire": null
+      },
+      "heroColors": {
+        "skin": "#e0b48a",
+        "cloth": "#7a2f6a",
+        "accent": "#e8c35a"
+      },
+      "stations": [
+        {
+          "lat": 0.35,
+          "lon": 0.5
+        },
+        {
+          "lat": -0.3,
+          "lon": 1.3
+        },
+        {
+          "lat": 0.1,
+          "lon": -1.1
+        }
+      ],
+      "unlockRule": {
+        "type": "stations",
+        "count": 3
+      },
+      "encounters": [],
+      "spirits": []
+    },
+    {
+      "id": "moderne",
+      "name": "Moderne",
+      "order": 7,
+      "status": "im Ausbau",
+      "planetRadius": 34,
+      "spawn": {
+        "lat": 0.0,
+        "lon": 0.0
+      },
+      "colors": {
+        "ground": "#7a8a8a",
+        "sky": "#b0d0e8",
+        "accent": "#2f8fd0"
+      },
+      "decor": {
+        "style": "moderne",
+        "trees": 0,
+        "rocks": 0,
+        "huts": 0,
+        "campfire": null
+      },
+      "heroColors": {
+        "skin": "#e0b48a",
+        "cloth": "#2f4f8a",
+        "accent": "#f0f0f0"
+      },
+      "stations": [
+        {
+          "lat": 0.35,
+          "lon": 0.5
+        },
+        {
+          "lat": -0.3,
+          "lon": 1.3
+        },
+        {
+          "lat": 0.1,
+          "lon": -1.1
+        }
+      ],
+      "unlockRule": {
+        "type": "stations",
+        "count": 3
+      },
+      "encounters": [],
+      "spirits": []
+    },
+    {
+      "id": "zukunft1",
+      "name": "Zukunft 1",
+      "order": 8,
+      "status": "später",
+      "planetRadius": 36,
+      "spawn": {
+        "lat": 0.0,
+        "lon": 0.0
+      },
+      "colors": {
+        "ground": "#4a5a8a",
+        "sky": "#1a1f4a",
+        "accent": "#40e0d0"
+      },
+      "decor": {
+        "style": "zukunft1",
+        "trees": 0,
+        "rocks": 0,
+        "huts": 0,
+        "campfire": null
+      },
+      "heroColors": {
+        "skin": "#e0b48a",
+        "cloth": "#20c0b0",
+        "accent": "#ffffff"
+      },
+      "stations": [
+        {
+          "lat": 0.35,
+          "lon": 0.5
+        },
+        {
+          "lat": -0.3,
+          "lon": 1.3
+        },
+        {
+          "lat": 0.1,
+          "lon": -1.1
+        }
+      ],
+      "unlockRule": {
+        "type": "stations",
+        "count": 3
+      },
+      "encounters": [],
+      "spirits": []
+    },
+    {
+      "id": "zukunft2",
+      "name": "Zukunft 2",
+      "order": 9,
+      "status": "später",
+      "planetRadius": 36,
+      "spawn": {
+        "lat": 0.0,
+        "lon": 0.0
+      },
+      "colors": {
+        "ground": "#5a3a8a",
+        "sky": "#0e0a2a",
+        "accent": "#ff5ad0"
+      },
+      "decor": {
+        "style": "zukunft2",
+        "trees": 0,
+        "rocks": 0,
+        "huts": 0,
+        "campfire": null
+      },
+      "heroColors": {
+        "skin": "#e0b48a",
+        "cloth": "#a040e0",
+        "accent": "#ffffff"
+      },
+      "stations": [
+        {
+          "lat": 0.35,
+          "lon": 0.5
+        },
+        {
+          "lat": -0.3,
+          "lon": 1.3
+        },
+        {
+          "lat": 0.1,
+          "lon": -1.1
+        }
+      ],
+      "unlockRule": {
+        "type": "stations",
+        "count": 3
+      },
+      "encounters": [],
+      "spirits": []
+    }
+  ]
+}

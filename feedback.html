@@ -1,0 +1,17 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Raumschiff-Test – Feedback</title>
+<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:24px auto;padding:0 16px;background:#0b1020;color:#e8ecff}h1{font-size:1.3rem}label{display:block;margin:14px 0 4px}select,textarea{width:100%;padding:8px;border-radius:6px;border:1px solid #445;background:#141a33;color:#fff}button{margin-top:16px;padding:10px 16px;border:0;border-radius:6px;background:#f5c542;font-weight:700}pre{white-space:pre-wrap;background:#141a33;padding:12px;border-radius:6px}small{color:#9aa3c7}</style></head><body>
+<h1>Raumschiff-Test: kurzes Feedback</h1>
+<small>Es wird nichts gespeichert und nichts gesendet. Du kopierst den Text unten selbst und schickst ihn der Person, die dich eingeladen hat.</small>
+<label>Gerät</label><select id="g"><option>Handy (iOS)</option><option>Handy (Android)</option><option>Tablet</option><option>Computer</option></select>
+<label>Konnte deine Figur auf dem Planeten laufen?</label><select id="l"><option>Ja, problemlos</option><option>Ja, aber hakelig</option><option>Nein</option></select>
+<label>Hast du das Rückkehr-Licht gefunden und hat es dich zum Schiff gebracht?</label><select id="r"><option>Ja</option><option>Gefunden, aber nicht funktioniert</option><option>Nicht gefunden</option></select>
+<label>Mammut und Spirit: Konntest du sie antippen bzw. mit E ansprechen?</label><select id="b"><option>Beide ja</option><option>Nur eins</option><option>Keins</option><option>Nicht gesehen</option></select>
+<label>Steuerung</label><select id="s"><option>Tastatur</option><option>Touch</option><option>Beides probiert</option></select>
+<label>Wie hat es sich angefühlt? (1 = schlecht, 5 = super)</label><select id="f"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+<label>Was hat nicht funktioniert?</label><textarea id="p" rows="3"></textarea>
+<label>Was wünschst du dir als Nächstes?</label><textarea id="w" rows="3"></textarea>
+<button onclick="m()">Feedback-Text erzeugen</button>
+<pre id="o" hidden></pre><button id="c" hidden onclick="navigator.clipboard.writeText(document.getElementById('o').textContent)">Kopieren</button>
+<script>function m(){const v=i=>document.getElementById(i).value;const t=`Raumschiff-Test Feedback\nGerät: ${v('g')}\nLaufen: ${v('l')}\nRückkehr-Licht: ${v('r')}\nMammut/Spirit: ${v('b')}\nSteuerung: ${v('s')}\nGefühl: ${v('f')}/5\nProbleme: ${v('p')||'-'}\nWunsch: ${v('w')||'-'}`;const o=document.getElementById('o');o.textContent=t;o.hidden=false;document.getElementById('c').hidden=false}</script>
+</body></html>
